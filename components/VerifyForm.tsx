@@ -12,9 +12,8 @@ type Status = "idle" | "submitting" | "success" | "error";
 // session, but takes no form submissions: Clarion attaches the lead to that CTM
 // visit itself from the session id the route forwards.
 //
-// Nothing else on this page captures form submits — the GTM container carries
-// GA4, Google Ads and Clarity only, and its old CTM FormReactor tag is paused —
-// so a lead is never sent twice.
+// Nothing else on this page captures form submits, so a lead is never sent
+// twice.
 const FORM_ID = "verify-benefits-form";
 
 const field =
