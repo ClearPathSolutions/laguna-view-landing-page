@@ -23,11 +23,6 @@ export const WIDGETS = {
     // file:// or previewed over plain http.
     src: "https://264810.tctm.co/t.js",
   },
-  // Google Tag Manager container for this landing page. Carries GA4, Google
-  // Ads and Clarity only — t.js is loaded by the app itself (see layout).
-  gtm: {
-    id: "GTM-TC7PQ4LR",
-  },
 } as const;
 
 // Sticky trust banner (Section 1) — 4 columns per reference, with brief's text changes

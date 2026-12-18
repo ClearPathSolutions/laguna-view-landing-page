@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import Script from "next/script";
 import SessionTracker from "@/components/SessionTracker";
 import { BRAND, PHONE_DISPLAY, WIDGETS } from "@/lib/site";
 import "./globals.css";
@@ -68,11 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             cannot hoist an inline `beforeInteractive` script in the App
             Router anyway.
 
-            Loaded directly here and NOT through the GTM container:
-            window.__ctm has to exist before anyone can reach the form, and
-            dynamic number insertion needs it early. ⚠️ The container also
-            carries a CTM tag (id 8) from before this app loaded t.js itself —
-            pause it in GTM, or t.js loads twice on every pageview.
+            Loaded directly here: window.__ctm has to exist before anyone can
+            reach the form, and dynamic number insertion needs it early.
 
             Must stay `async`, and must NOT be made eager. Loading t.js
             eagerly lets it rewrite the phone number in the server HTML
@@ -88,24 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script async src={WIDGETS.callTracking.src} />
       </head>
-      {/* Google Tag Manager — Next hoists this into <head> as early as possible */}
-      <Script id="gtm-base" strategy="afterInteractive">
-        {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${WIDGETS.gtm.id}');`}
-      </Script>
       <body className="font-sans">
-        {/* Google Tag Manager (noscript) — immediately after opening <body> */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${WIDGETS.gtm.id}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
         {/* Persists first-touch campaign data before the visitor can reach a
             clean URL — see lib/session.ts */}
         <SessionTracker />

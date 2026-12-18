@@ -59,9 +59,6 @@ old CTM FormReactor path, server-side and browser-side both, has been removed.
 If Clarion rejects or times out, the route returns **502** and the form shows an error and the phone
 number. That is deliberate: a lead that silently vanished is worse than a visitor who knows to call.
 
-> ⚠️ The GTM container (`GTM-TC7PQ4LR`) still carries a CTM tag (id 8) from when `t.js` was loaded
-> through GTM rather than by this app. **Pause it**, or `t.js` loads twice on every pageview.
-
 ## Environment variables
 
 Set these in Vercel → **Settings → Environment Variables** (Production + Preview).
